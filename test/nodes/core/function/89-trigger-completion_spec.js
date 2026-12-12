@@ -9,7 +9,7 @@ describe('Trigger delayed completion boundaries', function() {
     afterEach(function() { clock.restore(); });
 
     function createNode(config, evaluate) {
-        let Constructor;
+        let constructor;
         triggerNode({
             util: {
                 getMessageProperty: (msg,key) => msg[key],
@@ -24,11 +24,11 @@ describe('Trigger delayed completion boundaries', function() {
                     node.status = sinon.spy();
                     node.error = sinon.spy();
                 },
-                registerType(type,implementation) { Constructor = implementation; }
+                registerType(type,implementation) { constructor = implementation; }
             }
         });
-        return new Constructor(Object.assign({duration: 100, units: 'ms', op1type: 'nul',
-            op2type: 'str', op2: 'finished', outputs: 2},config));
+        return Reflect.construct(constructor, [Object.assign({duration: 100, units: 'ms', op1type: 'nul',
+            op2type: 'str', op2: 'finished', outputs: 2},config)]);
     }
 
     [false,true].forEach(extend => {

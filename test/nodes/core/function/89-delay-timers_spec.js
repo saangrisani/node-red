@@ -9,7 +9,7 @@ describe('Delay timer lifecycle', function() {
     afterEach(function() { clock.restore(); });
 
     function createNode(mode) {
-        let Constructor;
+        let constructor;
         const RED = {
             settings: {},
             nodes: {
@@ -20,12 +20,12 @@ describe('Delay timer lifecycle', function() {
                     node.status = sinon.spy();
                     node.debug = sinon.spy();
                 },
-                registerType(type, implementation) { Constructor = implementation; }
+                registerType(type, implementation) { constructor = implementation; }
             }
         };
         delayNode(RED);
-        return new Constructor({pauseType: mode, timeout: 100, timeoutUnits: 'milliseconds',
-            randomFirst: 100, randomLast: 100, randomUnits: 'milliseconds'});
+        return Reflect.construct(constructor, [{pauseType: mode, timeout: 100, timeoutUnits: 'milliseconds',
+            randomFirst: 100, randomLast: 100, randomUnits: 'milliseconds'}]);
     }
 
     ['delay', 'delayv', 'random'].forEach(mode => {
